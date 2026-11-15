@@ -22,6 +22,11 @@ extension StringExtensions on String {
     return (parsed * 100).round();
   }
 
+  /// Parses an ISO-8601 timestamp into this device's local time. A stored
+  /// offset (`+00:00`, `Z`) would otherwise yield a UTC [DateTime] that never
+  /// equals the local calendar day it falls on.
+  DateTime get asLocalDateTime => DateTime.parse(this).toLocal();
+
   /// Capitalize the first character.
   String get capitalize =>
       isEmpty ? this : this[0].toUpperCase() + substring(1);
@@ -38,4 +43,9 @@ extension StringExtensions on String {
   /// Convert camelCase to Title Case (e.g. `injuryHistory` -> `Injury History`).
   String get camelToTitleCase =>
       replaceAllMapped(_upperCase, (m) => ' ${m.group(0)}').trim().titleCase;
+}
+
+extension NullableStringExtensions on String? {
+  /// Trimmed text, or `''` when null.
+  String get trimmedOrEmpty => this?.trim() ?? '';
 }

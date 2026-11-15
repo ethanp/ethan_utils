@@ -27,3 +27,9 @@ Map<String, dynamic>? jsonMapFromObject(Object? maybeMap) {
   }
   return null;
 }
+
+/// Field reads on JSON maps and SQLite / PowerSync rows.
+extension StringFieldReading on Map<String, Object?> {
+  /// The string at [key], or `''` when absent or null.
+  String stringOrEmpty(String key) => this[key] as String? ?? '';
+}
