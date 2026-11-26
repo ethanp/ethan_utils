@@ -103,6 +103,9 @@ extension DateTimeExtensions on DateTime {
     return DateFormat('MMM d').format(this);
   }
 
+  /// Month and two-digit year, e.g. `Mar '26`.
+  String get monthYearCaption => DateFormat("MMM ''yy").format(this);
+
   /// Local calendar date as `m/d/yy` (e.g. `8/23/26`).
   String get mdyy {
     final local = toLocal();
