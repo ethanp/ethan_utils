@@ -191,6 +191,34 @@ void main() {
     });
   });
 
+  group('fullDateOmittingCurrentYear', () {
+    test('drops the year in the current year only', () {
+      final int currentYear = DateTime.now().year;
+      expect(
+        DateTime(currentYear, 3, 4).fullDateOmittingCurrentYear,
+        'March 4',
+      );
+      expect(
+        DateTime(2020, 3, 4).fullDateOmittingCurrentYear,
+        'March 4, 2020',
+      );
+    });
+  });
+
+  group('weekdayDateOmittingCurrentYear', () {
+    test('drops the year in the current year only', () {
+      final int currentYear = DateTime.now().year;
+      expect(
+        DateTime(currentYear, 3, 4).weekdayDateOmittingCurrentYear,
+        endsWith(', March 4'),
+      );
+      expect(
+        DateTime(2020, 3, 4).weekdayDateOmittingCurrentYear,
+        'Wednesday, March 4, 2020',
+      );
+    });
+  });
+
   group('todayYesterdayOrDate', () {
     test('names today and yesterday, otherwise the full date', () {
       final now = DateTime.now();

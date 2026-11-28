@@ -149,14 +149,32 @@ extension DateTimeExtensions on DateTime {
     return '${months[local.month - 1]} ${local.day}, ${local.year}';
   }
 
-  /// `Today`, `Yesterday`, or [fullDate] (`March 4, 2026`).
+  /// `March 4` in the current year, [fullDate] (`March 4, 2025`) otherwise.
+  String get fullDateOmittingCurrentYear {
+    final local = toLocal();
+    if (local.year != DateTime.now().year) return local.fullDate;
+    return DateFormat('MMMM d').format(local);
+  }
+
+  /// `Saturday, November 28` in the current year,
+  /// `Saturday, November 29, 2025` otherwise.
+  String get weekdayDateOmittingCurrentYear {
+    final local = toLocal();
+    if (local.year != DateTime.now().year) {
+      return DateFormat('EEEE, MMMM d, yyyy').format(local);
+    }
+    return DateFormat('EEEE, MMMM d').format(local);
+  }
+
+  /// `Today`, `Yesterday`, or [fullDateOmittingCurrentYear] (`March 4`,
+  /// `March 4, 2025`).
   String get todayYesterdayOrDate {
     final local = toLocal();
     final today = DateTime.now().startOfDay;
     final dateOnly = local.startOfDay;
     if (dateOnly.sameDayAs(today)) return 'Today';
     if (dateOnly.sameDayAs(today.shiftedByDays(-1))) return 'Yesterday';
-    return local.fullDate;
+    return local.fullDateOmittingCurrentYear;
   }
 
   /// Local 12-hour clock: `2:30 PM`.
