@@ -12,7 +12,6 @@ export 'src/list_extensions.dart';
 export 'src/comparable_extensions.dart';
 export 'src/concurrency_limit.dart';
 export 'src/num_extensions.dart';
-export 'src/nice_value_scale.dart';
 export 'src/dynamic_int_parsing.dart';
 export 'src/calendar_day.dart';
 export 'src/datetime_extensions.dart';
