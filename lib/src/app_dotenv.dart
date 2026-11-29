@@ -30,9 +30,9 @@ Future<void> loadAppDotEnv({
 /// Trimmed non-empty env value, or null.
 String? envString(String key) {
   if (!dotenv.isInitialized) return null;
-  final value = dotenv.env[key]?.trim();
-  if (value == null || value.isEmpty) return null;
-  return value;
+  final trimmedValue = dotenv.env[key]?.trim();
+  if (trimmedValue == null || trimmedValue.isEmpty) return null;
+  return trimmedValue;
 }
 
 String envStringOr(String key, String fallback) => envString(key) ?? fallback;

@@ -18,13 +18,13 @@ extension ListExtensions<T> on List<T> {
 
   /// Group elements by key.
   Map<U, List<T>> groupBy<U>(U Function(T) fn) {
-    final result = <U, List<T>>{};
+    final groupsByKey = <U, List<T>>{};
     for (final elem in this) {
       final key = fn(elem);
-      result.putIfAbsent(key, () => []);
-      result[key]!.add(elem);
+      groupsByKey.putIfAbsent(key, () => []);
+      groupsByKey[key]!.add(elem);
     }
-    return Map.unmodifiable(result);
+    return Map.unmodifiable(groupsByKey);
   }
 
   /// Keep only the last n elements.
