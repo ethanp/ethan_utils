@@ -183,10 +183,7 @@ void main() {
         DateTime(currentYear, 3, 4).fullDateOmittingCurrentYear,
         'March 4',
       );
-      expect(
-        DateTime(2020, 3, 4).fullDateOmittingCurrentYear,
-        'March 4, 2020',
-      );
+      expect(DateTime(2020, 3, 4).fullDateOmittingCurrentYear, 'March 4, 2020');
     });
   });
 
@@ -204,12 +201,48 @@ void main() {
     });
   });
 
-  group('todayYesterdayOrDate', () {
-    test('names today and yesterday, otherwise the full date', () {
+  group('relativeDayOrDate', () {
+    test('names yesterday, today and tomorrow, otherwise the full date', () {
       final now = DateTime.now();
-      expect(now.todayYesterdayOrDate, 'Today');
-      expect(now.shiftedByDays(-1).todayYesterdayOrDate, 'Yesterday');
-      expect(DateTime(2020, 3, 4).todayYesterdayOrDate, 'March 4, 2020');
+      expect(now.relativeDayOrDate, 'Today');
+      expect(now.shiftedByDays(-1).relativeDayOrDate, 'Yesterday');
+      expect(now.shiftedByDays(1).relativeDayOrDate, 'Tomorrow');
+      expect(
+        now.shiftedByDays(1).endOfDay.toUtc().relativeDayOrDate,
+        'Tomorrow',
+      );
+      expect(DateTime(2020, 3, 4).relativeDayOrDate, 'March 4, 2020');
+    });
+
+    test('names the weekday for 2 to 7 days ago and ahead', () {
+      const weekdays = [
+        'Monday',
+        'Tuesday',
+        'Wednesday',
+        'Thursday',
+        'Friday',
+        'Saturday',
+        'Sunday',
+      ];
+      final now = DateTime.now();
+      for (var daysAway = 2; daysAway <= 7; daysAway++) {
+        for (final (day, which) in [
+          (now.shiftedByDays(-daysAway), 'Last'),
+          (now.shiftedByDays(daysAway), 'This'),
+        ]) {
+          final words = '$which ${weekdays[day.weekday - 1]}';
+          expect(day.relativeDayOrDate, words);
+          expect(day.endOfDay.toUtc().relativeDayOrDate, words);
+        }
+      }
+    });
+
+    test('dates 8 days ago and 8 days ahead', () {
+      final now = DateTime.now();
+      for (final daysAhead in [-8, 8]) {
+        final day = now.shiftedByDays(daysAhead);
+        expect(day.relativeDayOrDate, day.fullDateOmittingCurrentYear);
+      }
     });
   });
 

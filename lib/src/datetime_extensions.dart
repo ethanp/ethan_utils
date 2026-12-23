@@ -166,15 +166,23 @@ extension DateTimeExtensions on DateTime {
     return DateFormat('EEEE, MMMM d').format(local);
   }
 
-  /// `Today`, `Yesterday`, or [fullDateOmittingCurrentYear] (`March 4`,
-  /// `March 4, 2025`).
-  String get todayYesterdayOrDate {
+  /// `Today`, `Yesterday`, `Tomorrow`, `Last Friday` for 2 to 7 calendar days
+  /// ago, `This Tuesday` for 2 to 7 days ahead, or
+  /// [fullDateOmittingCurrentYear] (`March 4`, `March 4, 2025`). On a Monday,
+  /// `Last Monday` is a week ago and `This Monday` a week ahead.
+  String get relativeDayOrDate {
     final local = toLocal();
     final today = DateTime.now().startOfDay;
     final dateOnly = local.startOfDay;
     if (dateOnly.sameDayAs(today)) return 'Today';
     if (dateOnly.sameDayAs(today.shiftedByDays(-1))) return 'Yesterday';
-    return local.fullDateOmittingCurrentYear;
+    if (dateOnly.sameDayAs(today.shiftedByDays(1))) return 'Tomorrow';
+    if (dateOnly.isBefore(today.shiftedByDays(-7)) ||
+        dateOnly.isAfter(today.shiftedByDays(7))) {
+      return local.fullDateOmittingCurrentYear;
+    }
+    final weekday = DateFormat('EEEE').format(local);
+    return dateOnly.isBefore(today) ? 'Last $weekday' : 'This $weekday';
   }
 
   /// Local 12-hour clock: `2:30 PM`.
