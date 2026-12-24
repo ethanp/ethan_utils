@@ -1,0 +1,25 @@
+# What Line age in Workbench counts in this repo, by what the code is for.
+# Only the paths listed here count, and each file goes to the first match.
+user_code:
+  Tests:
+    - test
+  Dates and durations:
+    - lib/src/calendar_day.dart
+    - lib/src/datetime_extensions.dart
+    - lib/src/duration_formatting.dart
+  Numbers and money:
+    - lib/src/money_format.dart
+    - lib/src/num_extensions.dart
+    - lib/src/dynamic_int_parsing.dart
+  Logging:
+    - lib/src/logger.dart
+    - lib/src/app_log_buffer.dart
+  JSON:
+    - lib/src/json_*
+  Text and color:
+    - lib/src/string_extensions.dart
+    - lib/src/text_measure.dart
+    - lib/src/color_extensions.dart
+    - lib/src/enum_extensions.dart
+  Everything else:
+    - lib
