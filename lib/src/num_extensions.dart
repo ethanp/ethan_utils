@@ -1,5 +1,7 @@
 import 'dart:math' as math;
 
+import 'package:intl/intl.dart';
+
 /// Extensions on num.
 extension NumExtensions on num {
   /// Convert degrees to radians.
@@ -74,4 +76,24 @@ extension IntExtensions on int {
 
   /// Format total minutes as HH:MM.
   String get minsToHhMm => '$hours:$minutes';
+
+  /// Every digit, grouped by thousands: `77,447`.
+  String get withThousandsSeparators =>
+      NumberFormat.decimalPattern('en_US').format(this);
+
+  /// A byte count in decimal units, as Finder shows file sizes: `640 bytes`,
+  /// `62 KB`, `6.2 MB`, `1.3 GB`. Whole numbers from 10 up.
+  String get asByteSize {
+    if (this < 1000) return this == 1 ? '1 byte' : '$this bytes';
+    const units = ['KB', 'MB', 'GB', 'TB'];
+    var amount = this / 1000;
+    var unitIndex = 0;
+    // 999.5 and up would round to "1000 KB".
+    while (amount >= 999.5 && unitIndex < units.length - 1) {
+      amount /= 1000;
+      unitIndex++;
+    }
+    final String digits = amount.toStringAsFixed(amount < 9.95 ? 1 : 0);
+    return '${digits.replaceFirst('.0', '')} ${units[unitIndex]}';
+  }
 }
