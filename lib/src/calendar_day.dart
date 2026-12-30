@@ -174,3 +174,20 @@ extension CalendarDayOfDateTime on DateTime {
   /// This instant's calendar day: UTC date for a UTC instant, else local.
   CalendarDay get calendarDay => CalendarDay.fromDateTime(this);
 }
+
+/// Reads the `YYYY-MM-DD` text that [CalendarDay.isoDate] writes.
+extension CalendarDayOfIsoText on String {
+  static final _isoDate = RegExp(r'^(\d{4})-(\d{2})-(\d{2})$');
+
+  /// Null when this is not a date that exists, such as `2026-02-30`.
+  CalendarDay? get asCalendarDay {
+    final RegExpMatch? match = _isoDate.firstMatch(trim());
+    if (match == null) return null;
+    final CalendarDay day = CalendarDay.of(
+      int.parse(match[1]!),
+      int.parse(match[2]!),
+      int.parse(match[3]!),
+    );
+    return day.isoDate == trim() ? day : null;
+  }
+}

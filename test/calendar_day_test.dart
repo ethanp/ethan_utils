@@ -90,5 +90,11 @@ void main() {
       expect(day.isAfter(day.plusDays(1)), isFalse);
       expect(day.compareTo(day.plusDays(1)), lessThan(0));
     });
+
+    test('ISO text reads back only as a date that exists', () {
+      expect('2026-02-28'.asCalendarDay, CalendarDay.of(2026, 2, 28));
+      expect('2026-02-30'.asCalendarDay, isNull);
+      expect('Feb 28'.asCalendarDay, isNull);
+    });
   });
 }
