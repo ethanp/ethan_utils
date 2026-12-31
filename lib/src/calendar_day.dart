@@ -6,6 +6,8 @@
 /// posted dates, daily balances) decode into this instead. The time-zone
 /// offset is looked up once per UTC day and reused, with an exact lookup only
 /// on the two days a year the offset changes.
+import 'package:clock/clock.dart';
+
 class const CalendarDay(final int sinceEpoch)
     implements Comparable<CalendarDay> {
   static const _dayMillis = Duration.millisecondsPerDay;
@@ -33,7 +35,7 @@ class const CalendarDay(final int sinceEpoch)
       CalendarDay(_daysFromCivil(year, month, day));
 
   factory today() =>
-      CalendarDay.fromLocalMillis(DateTime.now().millisecondsSinceEpoch);
+      CalendarDay.fromLocalMillis(clock.now().millisecondsSinceEpoch);
 
   int get year => _civil.year;
   int get month => _civil.month;

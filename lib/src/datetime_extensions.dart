@@ -1,3 +1,4 @@
+import 'package:clock/clock.dart';
 import 'package:intl/intl.dart';
 
 /// Converts epoch milliseconds to [DateTime].
@@ -27,7 +28,7 @@ extension DateTimeExtensions on DateTime {
       year == other.year && month == other.month && day == other.day;
 
   /// Check if this date is today.
-  bool get isToday => sameDayAs(DateTime.now());
+  bool get isToday => sameDayAs(clock.now());
 
   /// Milliseconds since epoch as double.
   double get millisSinceEpoch => millisecondsSinceEpoch.toDouble();
@@ -97,7 +98,7 @@ extension DateTimeExtensions on DateTime {
 
   /// `Mar 5` in the current year, `Dec 16, '23` for other years.
   String get monthDayCaption {
-    if (year != DateTime.now().year) {
+    if (year != clock.now().year) {
       return DateFormat("MMM d, ''yy").format(this);
     }
     return DateFormat('MMM d').format(this);
@@ -120,7 +121,7 @@ extension DateTimeExtensions on DateTime {
   /// Wraps [relativeTimeShort] (shared unit ladder).
   String relativeTimeAgo({bool includeClock = false}) {
     final local = toLocal();
-    final difference = DateTime.now().difference(local);
+    final difference = clock.now().difference(local);
     if (includeClock && difference.inDays >= 7) {
       return DateFormat.MMMd().add_jm().format(local);
     }
@@ -152,7 +153,7 @@ extension DateTimeExtensions on DateTime {
   /// `March 4` in the current year, [fullDate] (`March 4, 2025`) otherwise.
   String get fullDateOmittingCurrentYear {
     final local = toLocal();
-    if (local.year != DateTime.now().year) return local.fullDate;
+    if (local.year != clock.now().year) return local.fullDate;
     return DateFormat('MMMM d').format(local);
   }
 
@@ -160,7 +161,7 @@ extension DateTimeExtensions on DateTime {
   /// `Saturday, November 29, 2025` otherwise.
   String get weekdayDateOmittingCurrentYear {
     final local = toLocal();
-    if (local.year != DateTime.now().year) {
+    if (local.year != clock.now().year) {
       return DateFormat('EEEE, MMMM d, yyyy').format(local);
     }
     return DateFormat('EEEE, MMMM d').format(local);
@@ -172,7 +173,7 @@ extension DateTimeExtensions on DateTime {
   /// `Last Monday` is a week ago and `This Monday` a week ahead.
   String get relativeDayOrDate {
     final local = toLocal();
-    final today = DateTime.now().startOfDay;
+    final today = clock.now().startOfDay;
     final dateOnly = local.startOfDay;
     if (dateOnly.sameDayAs(today)) return 'Today';
     if (dateOnly.sameDayAs(today.shiftedByDays(-1))) return 'Yesterday';
@@ -205,7 +206,7 @@ extension DateTimeExtensions on DateTime {
   /// Unit-only relative label for tight UI (`now`, `5m`, `3h`, `2d`, `2w`,
   /// `2mo`, `1y`) — no “ago” suffix.
   String relativeTimeShort() {
-    final difference = DateTime.now().difference(toLocal());
+    final difference = clock.now().difference(toLocal());
     if (difference.inMinutes < 1) return 'now';
     if (difference.inHours < 1) return '${difference.inMinutes}m';
     if (difference.inDays < 1) return '${difference.inHours}h';
