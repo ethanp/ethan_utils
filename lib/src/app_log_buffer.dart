@@ -1,7 +1,7 @@
 import 'dart:async';
 import 'dart:collection';
 
-import 'package:flutter/foundation.dart';
+import 'change_listeners.dart';
 
 enum AppLogLevel({
   /// Stable tag used in [AppLogEntry.formattedText] and filterable via regex.
@@ -66,7 +66,7 @@ class AppLogEntry({
 }
 
 class AppLogBuffer({final int maxEntries = 1000, DateTime Function()? clock})
-    extends ChangeNotifier {
+    extends ChangeListeners {
   this : assert(maxEntries > 0);
 
   final DateTime Function() _clock = clock ?? DateTime.now;

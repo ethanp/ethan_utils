@@ -1,8 +1,7 @@
 import 'dart:developer' as developer;
 
-import 'package:flutter/foundation.dart';
-
 import 'app_log_buffer.dart';
+import 'log_console_output.dart';
 
 /// Debug logger scoped to a named component.
 ///
@@ -64,9 +63,9 @@ class const ELogger(final String component) {
       error: error,
       stackTrace: stackTrace,
     );
-    if (!kDebugMode) return;
+    if (!mirrorsLogToConsole) return;
     if (level == AppLogLevel.warning || level == AppLogLevel.error) {
-      debugPrint(logEntry.formattedText);
+      printLogLine(logEntry.formattedText);
       return;
     }
     developer.log(

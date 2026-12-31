@@ -26,19 +26,3 @@ Future<void> loadAppDotEnv({
     if (!isOptional) rethrow;
   }
 }
-
-/// Trimmed non-empty env value, or null.
-String? envString(String key) {
-  if (!dotenv.isInitialized) return null;
-  final trimmedValue = dotenv.env[key]?.trim();
-  if (trimmedValue == null || trimmedValue.isEmpty) return null;
-  return trimmedValue;
-}
-
-String envStringOr(String key, String fallback) => envString(key) ?? fallback;
-
-int envIntOr(String key, int fallback) {
-  final raw = envString(key);
-  if (raw == null) return fallback;
-  return int.tryParse(raw) ?? fallback;
-}
