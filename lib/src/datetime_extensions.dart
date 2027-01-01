@@ -186,15 +186,20 @@ extension DateTimeExtensions on DateTime {
     return dateOnly.isBefore(today) ? 'Last $weekday' : 'This $weekday';
   }
 
-  /// Local 12-hour clock: `2:30 PM`.
-  /// [omitZeroMinutes] drops `:00` on the hour: `2 PM`.
-  String clockTime({bool omitZeroMinutes = false}) {
+  /// Local 12-hour clock: `2:30 PM`, or `2:30:05 PM` [withSeconds].
+  /// [omitZeroMinutes] drops `:00` on the hour: `2 PM`. It does not apply
+  /// [withSeconds].
+  String clockTime({bool omitZeroMinutes = false, bool withSeconds = false}) {
     final local = toLocal();
     final hour = local.hour % 12 == 0 ? 12 : local.hour % 12;
     final period = local.hour >= 12 ? 'PM' : 'AM';
-    if (omitZeroMinutes && local.minute == 0) return '$hour $period';
+    if (omitZeroMinutes && !withSeconds && local.minute == 0) {
+      return '$hour $period';
+    }
     final minute = local.minute.toString().padLeft(2, '0');
-    return '$hour:$minute $period';
+    if (!withSeconds) return '$hour:$minute $period';
+    final second = local.second.toString().padLeft(2, '0');
+    return '$hour:$minute:$second $period';
   }
 
   /// `3/4/2026 at 2:30 PM`.

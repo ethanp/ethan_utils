@@ -247,6 +247,20 @@ void main() {
   });
 
   group('clockTime and dateAtTime', () {
+    test('to the second, on the hour too', () {
+      expect(
+        DateTime(
+          2026,
+          3,
+          4,
+          14,
+          0,
+          5,
+        ).clockTime(omitZeroMinutes: true, withSeconds: true),
+        '2:00:05 PM',
+      );
+    });
+
     test('formats a 12-hour clock', () {
       expect(DateTime(2026, 3, 4, 14, 30).clockTime(), '2:30 PM');
       expect(DateTime(2026, 3, 4, 0, 5).clockTime(), '12:05 AM');
