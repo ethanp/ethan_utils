@@ -1,3 +1,4 @@
+import 'package:clock/clock.dart';
 import 'package:ethan_utils/ethan_utils.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -105,7 +106,7 @@ void main() {
 
   group('relativeTimeAgo', () {
     test('uses compact units through years', () {
-      final now = DateTime.now();
+      final now = clock.now();
       expect(now.relativeTimeAgo(), 'just now');
       expect(
         now.subtract(const Duration(minutes: 5)).relativeTimeAgo(),
@@ -131,7 +132,7 @@ void main() {
     });
 
     test('includeClock keeps a dated clock after a week', () {
-      final stamped = DateTime.now().subtract(const Duration(days: 10));
+      final stamped = clock.now().subtract(const Duration(days: 10));
       expect(
         stamped.relativeTimeAgo(includeClock: true),
         isNot(contains('ago')),
@@ -141,7 +142,7 @@ void main() {
 
   group('relativeTimeShort', () {
     test('omits ago suffix', () {
-      final now = DateTime.now();
+      final now = clock.now();
       expect(now.relativeTimeShort(), 'now');
       expect(
         now.subtract(const Duration(minutes: 5)).relativeTimeShort(),
@@ -154,7 +155,7 @@ void main() {
 
   group('monthDayCaption', () {
     test('omits year for dates in the current year', () {
-      final currentYear = DateTime.now().year;
+      final currentYear = clock.now().year;
       expect(DateTime(currentYear, 3, 5).monthDayCaption, 'Mar 5');
     });
 
@@ -164,8 +165,8 @@ void main() {
 
     test('adds abbreviated year for future-year dates', () {
       expect(
-        DateTime(DateTime.now().year + 1, 3, 5).monthDayCaption,
-        "Mar 5, '${((DateTime.now().year + 1) % 100).toString().padLeft(2, '0')}",
+        DateTime(clock.now().year + 1, 3, 5).monthDayCaption,
+        "Mar 5, '${((clock.now().year + 1) % 100).toString().padLeft(2, '0')}",
       );
     });
   });
@@ -178,7 +179,7 @@ void main() {
 
   group('fullDateOmittingCurrentYear', () {
     test('drops the year in the current year only', () {
-      final int currentYear = DateTime.now().year;
+      final int currentYear = clock.now().year;
       expect(
         DateTime(currentYear, 3, 4).fullDateOmittingCurrentYear,
         'March 4',
@@ -189,7 +190,7 @@ void main() {
 
   group('weekdayDateOmittingCurrentYear', () {
     test('drops the year in the current year only', () {
-      final int currentYear = DateTime.now().year;
+      final int currentYear = clock.now().year;
       expect(
         DateTime(currentYear, 3, 4).weekdayDateOmittingCurrentYear,
         endsWith(', March 4'),
@@ -203,7 +204,7 @@ void main() {
 
   group('relativeDayOrDate', () {
     test('names yesterday, today and tomorrow, otherwise the full date', () {
-      final now = DateTime.now();
+      final now = clock.now();
       expect(now.relativeDayOrDate, 'Today');
       expect(now.shiftedByDays(-1).relativeDayOrDate, 'Yesterday');
       expect(now.shiftedByDays(1).relativeDayOrDate, 'Tomorrow');
@@ -224,7 +225,7 @@ void main() {
         'Saturday',
         'Sunday',
       ];
-      final now = DateTime.now();
+      final now = clock.now();
       for (var daysAway = 2; daysAway <= 7; daysAway++) {
         for (final (day, which) in [
           (now.shiftedByDays(-daysAway), 'Last'),
@@ -238,7 +239,7 @@ void main() {
     });
 
     test('dates 8 days ago and 8 days ahead', () {
-      final now = DateTime.now();
+      final now = clock.now();
       for (final daysAhead in [-8, 8]) {
         final day = now.shiftedByDays(daysAhead);
         expect(day.relativeDayOrDate, day.fullDateOmittingCurrentYear);
